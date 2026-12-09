@@ -330,6 +330,11 @@ jobs:
     permissions: {}
 
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: create a workflow that fails to parse
         run: |
           mkdir -p broken/.github/workflows
@@ -349,6 +354,11 @@ jobs:
     permissions: {}
 
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: create a workflow that fails to parse
         run: |
           mkdir -p broken/.github/workflows
